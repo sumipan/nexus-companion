@@ -63,10 +63,9 @@ jobs:
           mv app.json.tmp app.json
           echo "app.json version set to ${{ steps.version.outputs.version }}"
 
-      - name: Build web app (LAN endpoints)
+      - name: Build web app (tailnet endpoint)
         env:
-          VITE_CHARGE_SERVER_URL: http://100.105.166.81:8088
-          VITE_GHDAG_UI_URL: http://100.105.166.81:8080
+          VITE_CHARGE_SERVER_URL: https://takashimac-mini.taile76de4.ts.net:8088
         run: npm run build
 
       - name: Pack .ehpk
