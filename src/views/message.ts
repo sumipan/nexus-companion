@@ -6,6 +6,7 @@ import {
 import { fetchMessage } from "../api/message.ts";
 import type { Result } from "../api/types.ts";
 import type { Config } from "../config.ts";
+import { recordMessage } from "../state/messageHistory.ts";
 import { autoSwitchTo, getView, subscribe, type ViewName } from "../state/view.ts";
 import { truncateToMaxWidth } from "../util/textWidth.ts";
 
@@ -87,6 +88,7 @@ async function fetchMessageWithCache(
   if (inflightMessage) return inflightMessage;
   inflightMessage = _fetchMessageImpl(config).then((r) => {
     cachedMessage = r;
+    if (r.ok) recordMessage(r.data);
     inflightMessage = null;
     return r;
   });
@@ -125,6 +127,7 @@ export function setMessageStreamConnected(connected: boolean): void {
 /** Receiver for `/events` `message` events. Goes through the same branch as fetch results. */
 export function receiveMessageEvent(result: Result<string>): Promise<void> {
   cachedMessage = result;
+  if (result.ok) recordMessage(result.data);
   return _applyResultFn ? _applyResultFn(result) : Promise.resolve();
 }
 

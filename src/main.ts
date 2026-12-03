@@ -23,6 +23,12 @@ function log(msg: string): void {
 
 function setupLogEl(): void {
   if (logEl) return;
+  mountPhoneHistory(document.body);
+  const logHeading = document.createElement("h2");
+  logHeading.style.cssText =
+    "margin:0;padding:12px 12px 0;font:bold 15px/1.4 sans-serif;color:#000;background:#fff";
+  logHeading.textContent = "ログ";
+  document.body.appendChild(logHeading);
   const el = document.createElement("pre");
   el.style.cssText =
     "margin:0;padding:12px;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-all;color:#000;background:#fff";
@@ -78,6 +84,7 @@ import {
   registerMessageLifecycle,
   setMessageStreamConnected,
 } from "./views/message";
+import { mountPhoneHistory } from "./views/phoneHistory";
 
 log("2: imports resolved");
 
